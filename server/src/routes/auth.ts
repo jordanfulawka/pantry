@@ -1,4 +1,5 @@
 import express, { Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import { createUser, getUserByEmail } from '../database/users';
 
@@ -27,14 +28,31 @@ router.post('/login', async (req: Request, res: Response) => {
   }
 
   const user = await getUserByEmail(email);
+  if (!user) {
+    return res.status(401).json({ error: 'invalid credentials' });
+  }
 
   const match = await bcrypt.compare(password, user.hashed_password);
-
-  if (match) {
-    res.status(200).json(user);
-  } else {
-    res.status(401).json({ error: 'invalid credentials' });
+  if (!match) {
+    return res.status(401).json({ error: 'invalid credentials' });
   }
+
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    return res.status(500).json({ error: 'missing JWt secret' });
+  }
+  const token = jwt.sign(
+    {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+    },
+    secret,
+  );
+  if (token) {
+    return res.status(200).json({ token });
+  }
+  return res.status(500).json({ error: 'unknown server error' });
 });
 
 export default router;

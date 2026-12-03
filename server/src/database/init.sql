@@ -11,12 +11,12 @@ CREATE TABLE household(
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE household_members(
   household_id UUID REFERENCES household(id),
-  users_id UUID REFERENCES users(id),
+  user_id UUID REFERENCES users(id),
   joined_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (household_id, user_id)
 );
@@ -42,8 +42,8 @@ CREATE TABLE items(
   added_by UUID NOT NULL REFERENCES users(id),
   checked_by UUID REFERENCES users(id),
   position INT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT gen_random_uuid(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   cleared_at TIMESTAMPTZ,
   deleted_at TIMESTAMPTZ
 );
