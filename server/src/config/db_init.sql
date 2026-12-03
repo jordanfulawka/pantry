@@ -7,7 +7,7 @@ CREATE TABLE users (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE household(
+CREATE TABLE households (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -15,7 +15,7 @@ CREATE TABLE household(
 );
 
 CREATE TABLE household_members(
-  household_id UUID REFERENCES household(id),
+  household_id UUID REFERENCES households(id),
   user_id UUID REFERENCES users(id),
   joined_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (household_id, user_id)
@@ -23,7 +23,7 @@ CREATE TABLE household_members(
 
 CREATE TABLE lists(
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  household_id UUID REFERENCES household(id),
+  household_id UUID REFERENCES households(id),
   name TEXT NOT NULL,
   position INT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
