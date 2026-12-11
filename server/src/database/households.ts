@@ -72,8 +72,6 @@ async function addUserToHousehold({
 
   const usersInHouseholdIds = usersInHousehold.rows.map((row) => row.user_id);
 
-  console.log(usersInHouseholdIds);
-
   if (usersInHouseholdIds.includes(userId)) {
     return;
   }
