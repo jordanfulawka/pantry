@@ -6,7 +6,7 @@ import { createUser, getUserByEmail } from '../database/users';
 const router = express.Router();
 
 router.post('/register', async (req: Request, res: Response) => {
-  const { email, name, password } = req.body ?? {};
+  const { name, email, password } = req.body ?? {};
 
   if (!email || !name || !password) {
     return res
