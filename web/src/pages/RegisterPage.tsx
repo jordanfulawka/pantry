@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
-import { register } from '../api/auth';
-import { Link } from 'react-router';
+import { login, register } from '../api/auth';
+import { Link, useNavigate } from 'react-router';
+import { useAuth } from '../contexts/AuthContext';
 
 interface FormData {
   name?: string;
@@ -15,6 +16,9 @@ function RegisterPage() {
     password: '',
   });
 
+  const { setSession } = useAuth();
+  const navigate = useNavigate();
+
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -28,7 +32,14 @@ function RegisterPage() {
         typeof formData.email === 'string' &&
         typeof formData.password === 'string'
       ) {
+        // TO-DO: working on the auth context, needing to call login() function but realizing it will be the same as the login() db function
+
+        // also not needed here because register only creates use in DB, not login and sign token. so maybe call login here? idk...
         await register(formData.name, formData.email, formData.password);
+        const { token } = await login(formData.email, formData.password);
+        console.log(token);
+        setSession(token);
+        navigate('/households', { replace: true });
       }
     } catch (e) {
       console.error(e);

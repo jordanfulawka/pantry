@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 import { login } from '../api/auth';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { useAuth } from '../contexts/AuthContext';
 
 interface FormData {
   name?: string;
@@ -14,6 +15,9 @@ function LoginPage() {
     password: '',
   });
 
+  const { setSession } = useAuth();
+  const navigate = useNavigate();
+
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -26,7 +30,9 @@ function LoginPage() {
         typeof formData.email === 'string' &&
         typeof formData.password === 'string'
       ) {
-        await login(formData.email, formData.password);
+        const token = await login(formData.email, formData.password);
+        setSession(token);
+        navigate('/households', { replace: true });
       }
     } catch (e) {
       console.error(e);
